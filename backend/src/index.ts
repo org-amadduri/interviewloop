@@ -12,7 +12,8 @@ const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim())
   : ['http://localhost:5173'];
 
-app.use(cors({ origin: allowedOrigins }));
+app.use(cors({ origin: allowedOrigins, methods: ['GET', 'POST', 'OPTIONS'] }));
+app.options('*', cors({ origin: allowedOrigins, methods: ['GET', 'POST', 'OPTIONS'] }));
 app.use(express.json());
 
 // Intentionally NOT using express.json() or body logging middleware on /api/transcribe

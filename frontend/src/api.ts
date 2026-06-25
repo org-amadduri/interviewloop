@@ -1,6 +1,8 @@
 // In dev, Vite proxies /api → localhost:3001.
 // In production, set VITE_API_URL to your Railway backend URL (e.g. https://interviewloop-backend.up.railway.app).
-const BASE = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : '/api';
+const BASE = import.meta.env.VITE_API_URL
+  ? `${(import.meta.env.VITE_API_URL as string).replace(/\/$/, '')}/api`
+  : '/api';
 
 export async function generateQuestion(
   jobDescription: string,
